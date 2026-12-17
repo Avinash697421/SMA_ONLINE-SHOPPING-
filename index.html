@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop trending products and discover amazing discounts.">
+  <title>DealDash — Shop More, Save More</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">🎉 Mega Deals are live! Extra 10% off with code <strong>DEAL10</strong> · Free delivery on orders over ₹999</div>
+  <header class="site-header">
+    <div class="header-main container">
+      <a class="brand" href="#" aria-label="DealDash home"><span class="brand-mark">D</span><span>deal<span class="brand-accent">dash</span><small>SHOP MORE. SAVE MORE.</small></span></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <form class="search-box" id="searchForm">
+        <span>⌕</span><input id="searchInput" type="search" placeholder="Search for products, brands and more..." aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <button class="text-action" id="loginOpen"><span>♙</span><span>Login</span></button>
+        <button class="text-action" id="wishlistOpen"><span>♡</span><span>Wishlist</span></button>
+        <button class="cart-button" id="cartOpen"><span>🛍</span><span>Cart</span><b id="cartCount">0</b></button>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <div class="container nav-inner">
+        <a href="#home" class="active">Home</a><a href="#categories">Categories</a><a href="#deals">Today's Deals</a><a href="#products">Shop</a><a href="#offers">Offers</a><a href="#footer">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> THE BIGGEST SALE OF THE SEASON</span>
+        <h1>Good finds.<br><span>Great prices.</span></h1>
+        <p>Discover handpicked essentials, trending tech and everyday favorites — all at prices you'll love.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#products">Explore deals <span>→</span></a><a class="link-btn" href="#categories">Browse categories ↗</a></div>
+        <div class="hero-proof"><div class="avatars"><span>R</span><span>A</span><span>S</span><span>+</span></div><div><strong>50,000+</strong><small>happy shoppers</small></div><div class="proof-divider"></div><div><strong>4.8/5</strong><small>customer rating ★</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sale-card"><small>MEGA SALE</small><strong>UP TO</strong><b>70<sup>%</sup></b><span>OFF</span></div>
+        <div class="floating-tag tag-top">⚡ Limited-time deals</div><div class="floating-tag tag-bottom">✦ Best prices guaranteed</div>
+        <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="benefits container">
+      <div><span>🚚</span><p><strong>Free delivery</strong><small>On orders above ₹999</small></p></div>
+      <div><span>↩</span><p><strong>Easy returns</strong><small>7-day return policy</small></p></div>
+      <div><span>🔒</span><p><strong>Secure payments</strong><small>100% protected checkout</small></p></div>
+      <div><span>🎧</span><p><strong>Friendly support</strong><small>Here when you need us</small></p></div>
+    </section>
+
+    <section class="section container" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">FIND YOUR FAVORITES</span><h2>Shop by category</h2></div><a class="view-link" href="#products">View all products →</a></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="flash-strip" id="deals">
+      <div class="container flash-inner">
+        <div><span class="eyebrow light">DON'T MISS OUT</span><h2>Flash sale is on! <span>⚡</span></h2><p>Big savings, but only for a little while.</p></div>
+        <div class="countdown-wrap"><small>OFFER ENDS IN</small><div class="countdown" id="countdown"><b>00</b><i>:</i><b>00</b><i>:</i><b>00</b></div></div>
+        <a href="#products" class="btn btn-light">Shop flash deals →</a>
+      </div>
+    </section>
+
+    <section class="section container" id="products">
+      <div class="section-heading product-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Today's best deals</h2><p class="section-subtitle">Your wishlist called. It wants these prices.</p></div></div>
+      <div class="filter-toolbar">
+        <div class="filter-categories" id="filterCategories"><button class="filter-chip selected" data-category="All">All products</button></div>
+        <div class="filter-controls">
+          <select id="priceFilter" aria-label="Filter by price"><option value="all">Any price</option><option value="0-999">Under ₹1,000</option><option value="1000-4999">₹1,000–₹4,999</option><option value="5000-20000">₹5,000–₹20,000</option><option value="20000-100000">Above ₹20,000</option></select>
+          <select id="discountFilter" aria-label="Filter by discount"><option value="0">Any discount</option><option value="20">20% or more</option><option value="40">40% or more</option><option value="60">60% or more</option></select>
+          <select id="ratingFilter" aria-label="Filter by rating"><option value="0">Any rating</option><option value="4">4★ & above</option><option value="4.5">4.5★ & above</option></select>
+          <select id="sortFilter" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="discount">Biggest discount</option><option value="rating">Top rated</option></select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>🔎</span><h3>No products found</h3><p>Try changing your search or filters.</p><button class="btn btn-primary" id="clearFilters">Clear filters</button></div>
+    </section>
+
+    <section class="promo-section container" id="offers">
+      <div class="promo-card promo-purple"><div><span class="eyebrow light">STYLE THAT SPEAKS</span><h2>Refresh your<br>everyday look.</h2><p>New season styles from ₹499</p><a href="#products" class="btn btn-light">Explore fashion →</a></div><div class="promo-emoji">👟</div><span class="promo-deco">STYLE</span></div>
+      <div class="promo-card promo-orange"><div><span class="eyebrow light">TECH YOU'LL LOVE</span><h2>Upgrade your<br>tech game.</h2><p>Smart picks. Smarter prices.</p><a href="#products" class="btn btn-light">Shop electronics →</a></div><div class="promo-emoji">🎧</div><span class="promo-deco">TECH</span></div>
+    </section>
+
+    <section class="newsletter">
+      <div class="container newsletter-inner"><div><span class="eyebrow light">THE GOOD DEAL CLUB</span><h2>Great deals, straight to your inbox.</h2><p>Get first dibs on new drops, special offers and members-only savings.</p></div><form id="newsletterForm"><input type="email" placeholder="Enter your email address" required aria-label="Email address"><button class="btn btn-primary">Join the club →</button></form></div>
+    </section>
+  </main>
+
+  <footer id="footer"><div class="container footer-grid"><div class="footer-brand"><a class="brand" href="#"><span class="brand-mark">D</span><span>deal<span class="brand-accent">dash</span><small>SHOP MORE. SAVE MORE.</small></span></a><p>Your happy place for discovering great products at even better prices.</p><div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="YouTube">▶</a></div></div><div><h4>Explore</h4><a href="#products">Shop all</a><a href="#categories">Categories</a><a href="#deals">Today's deals</a><a href="#offers">Special offers</a></div><div><h4>Help & support</h4><a href="mailto:hello@dealdash.example">Contact us</a><a href="#">Shipping information</a><a href="#">Returns & refunds</a><a href="#">FAQs</a></div><div><h4>Good to know</h4><a href="#">About DealDash</a><a href="#">Privacy policy</a><a href="#">Terms & conditions</a><a href="#">Payment security</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> DealDash. All rights reserved.</span><span>Made for smarter shopping ✦</span></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="drawer-head"><div><span class="eyebrow">YOUR BAG</span><h3>Shopping cart <span id="drawerCount">(0)</span></h3></div><button class="close-btn" data-close aria-label="Close cart">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-summary" id="cartSummary"><div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div><div><span>Discount</span><strong class="green" id="cartDiscount">−₹0</strong></div><div><span>Delivery</span><strong id="deliveryFee">FREE</strong></div><div class="summary-total"><span>Total</span><strong id="cartTotal">₹0</strong></div><button class="btn btn-primary full-width" id="checkoutOpen">Proceed to checkout →</button><small>🔒 Secure checkout · Taxes included</small></div></aside>
+
+  <div class="modal" id="authModal" role="dialog" aria-modal="true"><button class="close-btn modal-close" data-close>×</button><div class="modal-icon">✦</div><span class="eyebrow">WELCOME TO DEALDASH</span><h2 id="authTitle">Welcome back!</h2><p id="authSubtitle">Sign in to continue to your account.</p><form id="authForm"><label id="nameField" class="hidden">Full name<input id="authName" type="text" placeholder="Your name"></label><label>Email address<input id="authEmail" type="email" placeholder="you@example.com" required></label><label>Password<input id="authPassword" type="password" minlength="6" placeholder="At least 6 characters" required></label><button class="btn btn-primary full-width" id="authSubmit">Sign in →</button></form><p class="auth-switch" id="authSwitch">New to DealDash? <button id="switchAuth">Create an account</button></p><p class="demo-note">Demo only: account details are not sent to a server.</p></div>
+
+  <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true"><button class="close-btn modal-close" data-close>×</button><span class="eyebrow">ALMOST YOURS</span><h2>Checkout</h2><p>Enter your delivery details to place your demo order.</p><form id="checkoutForm" class="checkout-form"><div class="form-grid"><label>Full name<input name="name" required placeholder="Your full name"></label><label>Mobile number<input name="mobile" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>PIN code<input name="pin" required pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN"></label><label class="wide">Delivery address<textarea name="address" required rows="2" placeholder="House no., street, area"></textarea></label><label>City<input name="city" required placeholder="City"></label><label>State<input name="state" required placeholder="State"></label></div><div class="coupon-row"><input id="couponInput" placeholder="Coupon code (try DEAL10)"><button type="button" class="btn btn-outline" id="applyCoupon">Apply</button></div><p id="couponMessage" class="form-message"></p><div class="payment-options"><strong>Payment method</strong><label><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="payment" value="UPI"> UPI</label><label><input type="radio" name="payment" value="Card"> Card</label></div><div class="checkout-total"><span>Payable amount</span><strong id="checkoutTotal">₹0</strong></div><button class="btn btn-primary full-width" type="submit">Place order securely →</button></form></div>
+
+  <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true"><button class="close-btn modal-close" data-close>×</button><div id="productDetail"></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
